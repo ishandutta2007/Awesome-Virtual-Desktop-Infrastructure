@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+
+    <!-- Accent Gradient -->
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8">
+        <animate attributeName="stop-color" values="#38bdf8;#818cf8;#c084fc;#38bdf8" dur="8s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#818cf8">
+        <animate attributeName="stop-color" values="#818cf8;#c084fc;#38bdf8;#818cf8" dur="8s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#c084fc">
+        <animate attributeName="stop-color" values="#c084fc;#38bdf8;#818cf8;#c084fc" dur="8s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Card Background -->
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Pulse Animation -->
+    <style>
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 0.8; }
+      }
+      @keyframes dash {
+        to { stroke-dashoffset: -40; }
+      }
+      .floating-card-1 { animation: float 6s ease-in-out infinite; }
+      .floating-card-2 { animation: float 7s ease-in-out infinite 1s; }
+      .floating-card-3 { animation: float 5s ease-in-out infinite 2s; }
+      .pulse-circle { animation: pulseGlow 4s ease-in-out infinite; }
+      .data-stream { stroke-dasharray: 6, 6; animation: dash 2s linear infinite; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="360" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Geometric Cyber Grid -->
+  <g opacity="0.12" stroke="#38bdf8" stroke-width="1">
+    <line x1="0" y1="60" x2="1200" y2="60" />
+    <line x1="0" y1="120" x2="1200" y2="120" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="0" y1="240" x2="1200" y2="240" />
+    <line x1="0" y1="300" x2="1200" y2="300" />
+    <line x1="150" y1="0" x2="150" y2="360" />
+    <line x1="300" y1="0" x2="300" y2="360" />
+    <line x1="450" y1="0" x2="450" y2="360" />
+    <line x1="600" y1="0" x2="600" y2="360" />
+    <line x1="750" y1="0" x2="750" y2="360" />
+    <line x1="900" y1="0" x2="900" y2="360" />
+    <line x1="1050" y1="0" x2="1050" y2="360" />
+  </g>
+
+  <!-- Glowing Orbs -->
+  <circle cx="150" cy="80" r="180" fill="#38bdf8" class="pulse-circle" opacity="0.1" filter="url(#glow)"/>
+  <circle cx="1050" cy="280" r="160" fill="#c084fc" class="pulse-circle" opacity="0.12" filter="url(#glow)"/>
+  <circle cx="850" cy="80" r="120" fill="#818cf8" class="pulse-circle" opacity="0.08" filter="url(#glow)"/>
+
+  <!-- Connecting Data Lines (Network mesh) -->
+  <path d="M 520 180 Q 700 90, 880 140 T 1060 200" fill="none" stroke="url(#accentGrad)" stroke-width="2" class="data-stream" opacity="0.6"/>
+  <path d="M 520 220 Q 720 290, 920 240 T 1100 160" fill="none" stroke="#38bdf8" stroke-width="1.5" class="data-stream" opacity="0.4"/>
+
+  <!-- Left Side: Title &amp; Subtitle -->
+  <g transform="translate(80, 0)">
+    <!-- Badge -->
+    <rect x="0" y="55" width="220" height="28" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" opacity="0.9"/>
+    <circle cx="16" cy="69" r="5" fill="#38bdf8">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="73" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">ENTERPRISE &amp; OPEN-SOURCE</text>
+
+    <!-- Main Title -->
+    <text x="0" y="140" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="44" font-weight="800" letter-spacing="-1">
+      Awesome <tspan fill="url(#accentGrad)">VDI</tspan>
+    </text>
+    <text x="0" y="185" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="600">
+      Virtual Desktop Infrastructure Ecosystem
+    </text>
+
+    <!-- Subtitle &amp; Tech Highlights -->
+    <text x="0" y="225" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400">
+      🖥️ Virtual Desktops &bull; ☁️ DaaS &bull; 📦 App Virtualization &bull; 🔒 Secure Endpoints
+    </text>
+    <text x="0" y="250" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">
+      Curated guide to SaaS category leaders &amp; self-hosted open-source stacks
+    </text>
+
+    <!-- Tags Row -->
+    <g transform="translate(0, 278)">
+      <rect x="0" y="0" width="80" height="24" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="14" y="16" fill="#38bdf8" font-family="sans-serif" font-size="11" font-weight="600">RDP/HDX</text>
+
+      <rect x="90" y="0" width="65" height="24" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="103" y="16" fill="#818cf8" font-family="sans-serif" font-size="11" font-weight="600">SPICE</text>
+
+      <rect x="165" y="0" width="70" height="24" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="178" y="16" fill="#c084fc" font-family="sans-serif" font-size="11" font-weight="600">PCoIP</text>
+
+      <rect x="245" y="0" width="80" height="24" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="256" y="16" fill="#34d399" font-family="sans-serif" font-size="11" font-weight="600">WebRTC</text>
+
+      <rect x="335" y="0" width="65" height="24" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="347" y="16" fill="#f472b6" font-family="sans-serif" font-size="11" font-weight="600">HTML5</text>
+    </g>
+  </g>
+
+  <!-- Right Side: Graphic Representation (Virtual Desktops / Cloud Instances) -->
+  <!-- Floating Monitor 1 -->
+  <g class="floating-card-1" transform="translate(860, 50)">
+    <rect width="210" height="135" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.5" filter="url(#glow)"/>
+    <!-- Window Header -->
+    <rect width="210" height="24" rx="10" fill="#0f172a"/>
+    <rect y="16" width="210" height="8" fill="#0f172a"/>
+    <circle cx="15" cy="12" r="4" fill="#ef4444"/>
+    <circle cx="28" cy="12" r="4" fill="#f59e0b"/>
+    <circle cx="41" cy="12" r="4" fill="#10b981"/>
+    <text x="60" y="16" fill="#94a3b8" font-family="sans-serif" font-size="10">Cloud Desktop - Linux/KVM</text>
+    <!-- Screen content -->
+    <rect x="15" y="38" width="80" height="12" rx="3" fill="#38bdf8" opacity="0.4"/>
+    <rect x="15" y="58" width="130" height="6" rx="2" fill="#64748b" opacity="0.6"/>
+    <rect x="15" y="70" width="100" height="6" rx="2" fill="#64748b" opacity="0.4"/>
+    <rect x="15" y="82" width="150" height="6" rx="2" fill="#64748b" opacity="0.5"/>
+    <rect x="145" y="98" width="50" height="22" rx="4" fill="#38bdf8" opacity="0.8"/>
+    <text x="154" y="113" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="700">RDP ⚡</text>
+  </g>
+
+  <!-- Floating Monitor 2 -->
+  <g class="floating-card-2" transform="translate(730, 150)">
+    <rect width="190" height="120" rx="10" fill="url(#cardGrad)" stroke="#818cf8" stroke-width="1.5" filter="url(#glow)"/>
+    <rect width="190" height="22" rx="10" fill="#0f172a"/>
+    <rect y="14" width="190" height="8" fill="#0f172a"/>
+    <circle cx="12" cy="11" r="3.5" fill="#ef4444"/>
+    <circle cx="23" cy="11" r="3.5" fill="#f59e0b"/>
+    <circle cx="34" cy="11" r="3.5" fill="#10b981"/>
+    <text x="50" y="15" fill="#94a3b8" font-family="sans-serif" font-size="9">Browser VDI - HTML5/WebRTC</text>
+    <rect x="12" y="34" width="70" height="10" rx="3" fill="#818cf8" opacity="0.5"/>
+    <rect x="12" y="52" width="165" height="42" rx="4" fill="#1e1b4b" stroke="#4338ca" stroke-width="0.8"/>
+    <text x="24" y="76" fill="#a5b4fc" font-family="sans-serif" font-size="11" font-weight="600">💻 Guacamole / RustDesk</text>
+  </g>
+
+  <!-- Floating Monitor 3 (GPU Accelerated Node) -->
+  <g class="floating-card-3" transform="translate(950, 190)">
+    <rect width="180" height="110" rx="10" fill="url(#cardGrad)" stroke="#c084fc" stroke-width="1.5" filter="url(#glow)"/>
+    <rect width="180" height="20" rx="10" fill="#0f172a"/>
+    <rect y="12" width="180" height="8" fill="#0f172a"/>
+    <circle cx="12" cy="10" r="3" fill="#ef4444"/>
+    <circle cx="21" cy="10" r="3" fill="#f59e0b"/>
+    <circle cx="30" cy="10" r="3" fill="#10b981"/>
+    <text x="44" y="14" fill="#94a3b8" font-family="sans-serif" font-size="9">NVIDIA vGPU / DaaS Cluster</text>
+    <rect x="12" y="30" width="156" height="65" rx="4" fill="#2e1065" stroke="#7e22ce" stroke-width="0.8"/>
+    <text x="22" y="52" fill="#e9d5ff" font-family="sans-serif" font-size="10" font-weight="600">🚀 GPU 3D Streaming</text>
+    <text x="22" y="70" fill="#c084fc" font-family="sans-serif" font-size="9">60 FPS &bull; 4K Multi-Monitor</text>
+    <text x="22" y="85" fill="#a855f7" font-family="sans-serif" font-size="8">&lt; 15ms Ultra Low Latency</text>
+  </g>
+</svg>
