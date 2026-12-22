@@ -131,6 +131,9 @@ Self-hosted Virtual Desktop Infrastructure platforms, connection brokers, client
 - **[openVDI](https://github.com/PAzter1101/openVDI)** [![Stars](https://img.shields.io/github/stars/PAzter1101/openVDI?style=social&color=white)](https://github.com/PAzter1101/openVDI/stargazers)  
   🐍 *Python-based open-source VDI orchestrator.* Manages hypervisor VM lifecycles and provisions secure end-user desktop access through Apache Guacamole.
 
+- **[Aglit](https://aglit.ai)** [![Stars](https://img.shields.io/github/stars/Aglit-AI/monorepo?style=social&color=white)](https://github.com/Aglit-AI/monorepo/stargazers)  
+  🖥️ *Open-core remote desktop for Macs and Windows PCs.* Watch a coding agent work and take control from a phone or browser. The [Tailscale self-hosting preview](https://github.com/Aglit-AI/monorepo#self-host-on-your-tailnet) requires a server build from source.
+
 ---
 
 ## 🛠️ Protocol & Gateway Architecture Options
